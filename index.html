@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Contact Modal | Portfolio UI</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow">UI Showcase</p>
+          <h1>Elegant Contact Modal for Modern Websites</h1>
+          <p>
+            Experience premium motion, accessibility, and polished form
+            interactions in a production-ready modal component.
+          </p>
+          <button class="primary-button" id="openModalBtn" type="button">
+            Contact Us
+          </button>
+        </div>
+        <div class="hero-preview" aria-hidden="true">
+          <div class="preview-card">
+            <span class="preview-tag">New</span>
+            <h2>Modal Interaction</h2>
+            <p>
+              Clean glassmorphism layout with subtle blur, depth, and responsive
+              spacing.
+            </p>
+            <div class="preview-buttons">
+              <button class="secondary-button" type="button">Start</button>
+              <button class="secondary-button" type="button">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+      <div
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-describedby="modalDescription"
+        data-state="closed"
+      >
+        <button
+          class="modal-close"
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close contact form"
+        >
+          ×
+        </button>
+        <div class="modal-card">
+          <div class="modal-intro">
+            <p class="modal-subtitle">Get in touch</p>
+            <h2 id="modalTitle">Send a message</h2>
+            <p id="modalDescription">
+              Share your details and we will respond within one business day.
+            </p>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field-grid">
+              <label class="field-group">
+                <span>Full Name</span>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  autocomplete="name"
+                  placeholder="Your name"
+                  required
+                />
+                <small class="field-error" id="nameError"></small>
+              </label>
+              <label class="field-group">
+                <span>Email Address</span>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  required
+                />
+                <small class="field-error" id="emailError"></small>
+              </label>
+            </div>
+
+            <label class="field-group">
+              <span>Subject</span>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="What's this about?"
+                required
+              />
+              <small class="field-error" id="subjectError"></small>
+            </label>
+
+            <label class="field-group textarea-group">
+              <span>Message</span>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell us what you'd like to discuss"
+                required
+              ></textarea>
+              <div class="textarea-meta">
+                <small class="field-error" id="messageError"></small>
+                <span id="messageCounter" class="char-counter">0 / 20</span>
+              </div>
+            </label>
+
+            <div class="form-actions">
+              <button class="submit-button" id="submitBtn" type="submit">
+                <span class="button-text">Submit Message</span>
+                <span class="loader" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div
+              class="success-panel"
+              id="successPanel"
+              role="status"
+              aria-live="polite"
+            >
+              <div class="success-mark">✔</div>
+              <div>
+                <p class="success-title">Message sent</p>
+                <p class="success-copy">
+                  Thanks for reaching out! We'll get back to you shortly.
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
